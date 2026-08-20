@@ -1,0 +1,17 @@
+version: "2"
+
+run:
+  build-tags: [live]
+
+linters:
+  default: standard
+  enable:
+    - errorlint
+    - gocritic
+  exclusions:
+    presets:
+      - std-error-handling
+
+formatters:
+  enable:
+    - gofmt

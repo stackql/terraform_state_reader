@@ -1,0 +1,10 @@
+/dist/
+/bin/
+*.test
+*.out
+.terraform/
+.terraform.lock.hcl
+/testdata/live/**/*.tfstate
+/testdata/live/**/*.tfstate.backup
+/testdata/live/**/*.txt
+/testdata/live/**/.terraform*

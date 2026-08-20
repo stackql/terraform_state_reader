@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.go text eol=lf
+*.jsonl text eol=lf
+*.tfstate text eol=lf
+*.tf text eol=lf
+*.sh text eol=lf
+Makefile text eol=lf
