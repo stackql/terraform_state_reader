@@ -40,7 +40,7 @@ jobs:
       - uses: actions/setup-go@v5
         with:
           go-version: stable
-      - uses: golangci/golangci-lint-action@v6
+      - uses: golangci/golangci-lint-action@v8
         with:
           version: latest
 
@@ -73,6 +73,10 @@ jobs:
           tofu_version: ${{ matrix.tofu }}
           tofu_wrapper: false
       - run: terraform version && tofu version
+      - name: create provider plugin cache dir
+        run: mkdir -p "$TF_PLUGIN_CACHE_DIR"
+        env:
+          TF_PLUGIN_CACHE_DIR: ${{ runner.temp }}/plugin-cache
       - run: go test -race -count=1 -v -tags live ./live/...
         env:
           TFSR_LIVE_REQUIRE: "1"

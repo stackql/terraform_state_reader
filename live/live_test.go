@@ -263,11 +263,21 @@ func checkLibrary(t *testing.T, statePath string) {
 		}
 	}
 	if r := recs["random_password.secret"]; r != nil {
-		if r.Attributes["result"] != tfstate.RedactedValue {
-			t.Errorf("result not redacted: %v", r.Attributes["result"])
-		}
-		if !contains(r.SensitivePaths, "result") {
-			t.Errorf("sensitive_paths = %v", r.SensitivePaths)
+		// Provider-schema-declared sensitivity (random_password.result) is
+		// only recorded in state by newer terraform and tofu; older versions
+		// (for example terraform 1.5.x, tofu 1.6.x) leave sensitive_attributes
+		// empty for it. Config-marked values (sensitive(), sensitive outputs)
+		// are stable across all versions and are asserted strictly below. The
+		// reader's contract is to redact exactly what the state marks, so the
+		// assertion here follows the state.
+		if contains(r.SensitivePaths, "result") {
+			if r.Attributes["result"] != tfstate.RedactedValue {
+				t.Errorf("result marked sensitive but not redacted: %v", r.Attributes["result"])
+			}
+		} else {
+			if v, _ := r.Attributes["result"].(string); v == "" || v == tfstate.RedactedValue {
+				t.Errorf("result not marked in state but missing or redacted: %v", r.Attributes["result"])
+			}
 		}
 	}
 	if r := recs["local_sensitive_file.secret"]; r != nil {
